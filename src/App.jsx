@@ -6,7 +6,7 @@ function App() {
   return (
     <>
     <BrowserRouter>
-    <Routes>
+    <Routes>l
       <Route path="/" element={<Body />} >
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
