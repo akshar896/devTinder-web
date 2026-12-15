@@ -10,11 +10,12 @@ const Login = () => {
     const navigate=useNavigate();
   const [emailId,setEmailId]=useState("piyush@gmail.com");
   const [password,setPassword]=useState("Piyush@123"); 
+  const [errorMessage,setErrorMessage]=useState("");
   const handleLogin=async()=>{
     try{
         const res= await axios.post(BASE_URL+"/login",{
             emailId,
-            password
+            password,
         },{
             withCredentials:true
         })
@@ -23,6 +24,9 @@ const Login = () => {
         return navigate("/");
     }
     catch(err){
+        setErrorMessage(err.response?.data?.message ||
+            err.response?.data ||
+            "Something went wrong. Please try again.");
         console.error(err);
     }
   }
@@ -52,7 +56,7 @@ const Login = () => {
                         onChange={(e)=>setPassword(e.target.value)}
                         className="input input-bordered mb-3"
                     />
-
+                    <p color='red'>{errorMessage}</p>
                     <button className="btn btn-primary " onClick={handleLogin}>
                         Login
                     </button>
