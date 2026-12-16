@@ -25,4 +25,8 @@ function App() {
 
 export default App
 
-
+//relative z-[any number]..if you want your navbar dropdown to not get hide in 
+//feed so in navbar class name you set relative z-[to a number > than which is set
+// in your feed class name]
+//In this lecture we built the User cards, feed page and how to access users in the
+//user card by props concept...
