@@ -21,6 +21,7 @@ const EditProfile = ({user}) => {
     const dispatch=useDispatch();
 
     const handleSave= async ()=>{
+        setErrorMessage("");
         try{
             const res=await axios.patch(BASE_URL+"/profile/edit",{
                 firstName,lastName,about,gender,photoURL,age,
