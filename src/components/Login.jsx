@@ -8,8 +8,8 @@ import {BASE_URL} from "../utils/constants"
 const Login = () => {
     const dispatch= useDispatch();
     const navigate=useNavigate();
-  const [emailId,setEmailId]=useState("piyush@gmail.com");
-  const [password,setPassword]=useState("Piyush@123"); 
+  const [emailId,setEmailId]=useState("Elon@gmail.com");
+  const [password,setPassword]=useState("Elon@123"); 
   const [errorMessage,setErrorMessage]=useState("");
   const handleLogin=async()=>{
     try{
