@@ -9,8 +9,16 @@
 -Create a NavBar.jsx seperate Component files
 -Install react router dom
 -Create BrowserRouter > Routes > Route=/Body > RouteChildren
+Body
+    NavBar
+    Route=/ => Feed
+    Route=/login => Login
+    Route=/connections => Connections
+    Route=/profile => Profile
+
 -Create an Outlet in your Body Component
 -Create a footer
+
 
 -Create Login Page
 -Install axios
@@ -26,10 +34,16 @@ credentials:
 
 -You should not be able to access other routes without login
 -If token is not present, redirect user to the login page
+-Logout feature
+-Get the feed and add the feed in the store
+-Edit profile feature
+-Show toast message on save of profile
 
-Body
-    NavBar
-    Route=/ => Feed
-    Route=/login => Login
-    Route=/connections => Connections
-    Route=/profile => Profile
+- New page to see all my connections
+-New page to see all my connection requests 
+-Feature- Accept/reject connection requests
+
+Remaining:
+-Send/ignore the user card from the feed
+-Signup new user
+-E2ETesting
