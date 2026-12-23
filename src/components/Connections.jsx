@@ -26,11 +26,11 @@ const Connections = () => {
         connectionHandler();   
     },[])
   return (
-    (connections && <div className="min-h-screen bg-pink-200">
+    (connections && <div className="min-h-screen bg-pink-200 flex flex-wrap justify-center gap-8 p-8">
         {
             connections.map((user)=>{
                 return (
-                    <div key={user._id} className="flex flex-col items-center text-center mx-auto w-80 p-6 rounded-2xl border border-gray-300 shadow-lg bg-white">
+                    <div key={user._id} className="flex flex-col items-center text-center w-80 min-h-96 h-fit p-6 rounded-2xl border border-gray-300 shadow-lg bg-white">
                     <img
                         src={user.photoURL}
                         alt="Profile"

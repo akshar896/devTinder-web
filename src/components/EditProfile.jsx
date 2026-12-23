@@ -87,7 +87,20 @@ const EditProfile = ({user}) => {
                             onChange={(e)=>setGender(e.target.value)}
                             className="input input-bordered"
                         />
-
+                        <h>City:</h>
+                        <input
+                            placeholder=""
+                            value={city}
+                            onChange={(e)=>setCity(e.target.value)}
+                            className="input input-bordered"
+                        />
+                        <h>Skills:</h>
+                        <input
+                            placeholder=""
+                            value={skills}
+                            onChange={(e)=>setSkills(e.target.value)}
+                            className="input input-bordered"
+                        />
                         <h>About:</h>
                         <input
                             placeholder=""
@@ -106,7 +119,7 @@ const EditProfile = ({user}) => {
 
             {/* Independent Preview Card */}
             <div className="shrink-0">
-                <UserCard user={{firstName,lastName,photoURL,age,gender,about}}/>
+                <UserCard user={{firstName,lastName,photoURL,age,gender,about}} showButtons={false}/>
             </div>
             {showToast && (
                     <div className="toast toast-top toast-center fixed z-[102]">

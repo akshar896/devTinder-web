@@ -13,7 +13,7 @@ const Feed = () => {
     }
     try{
       const res=await axios.get(BASE_URL+"/feed",{withCredentials:true});
-      dispatch(addFeed(res.data));
+      dispatch(addFeed(res.data.data));
     }
     catch(err){
 
@@ -22,12 +22,18 @@ const Feed = () => {
   useEffect(()=>{
     getFeed();
   },[]);
+  if (!feed) return;
+
+  if (feed.length <= 0)
+    return <h1 className="flex justify-center my-10">No new users founds!</h1>;
+
   return (
-    (feed && (<div className="flex justify-center my-10 relative z-[100]" >
-      {feed.data.map((user)=>
-      <UserCard user={user}/>)}
-    </div>))
-  )
-}
+    feed && (
+      <div className="flex justify-center my-10">
+        <UserCard user={feed[0]} showButtons={true} />
+      </div>
+    )
+  );
+};
 
 export default Feed
