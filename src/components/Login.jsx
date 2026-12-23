@@ -55,8 +55,8 @@ const Login = () => {
         <div className="card-body gap-4">
   
           <div className="text-center">
-            <h2 className="text-2xl font-bold">Welcome Back</h2>
-            <p className="text-sm opacity-60">Login to continue</p>
+            <h2 className="text-2xl font-bold">{showLogin?"Welcome Back":"Create Account"}</h2>
+            <p className="text-sm opacity-60">{showLogin?"Login to continue":"Sign up to get started"}</p>
           </div>
           {!showLogin && <label className="form-control w-full">
             <input

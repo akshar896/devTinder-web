@@ -2,6 +2,7 @@ import React from 'react'
 import { BASE_URL } from '../utils/constants';
 import { useDispatch } from 'react-redux';
 import { removeFeed } from '../utils/feedSlice';
+const defaultPhoto="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Default_pfp.jpg/250px-Default_pfp.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail";
 import axios from 'axios';
 const UserCard = ({ user, showButtons=true }) => {
   const { _id,firstName, lastName, age, photoURL, gender, about } = user;
@@ -26,7 +27,7 @@ const UserCard = ({ user, showButtons=true }) => {
           className="absolute inset-0 w-full h-full object-cover blur-xl scale-110"
         />
         <img
-          src={photoURL}
+          src={photoURL || defaultPhoto}
           alt={`${firstName} ${lastName}`}
           className="relative w-full h-full object-contain"
         />
