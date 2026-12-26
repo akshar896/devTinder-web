@@ -50,7 +50,7 @@ const UserCard = ({ user, showButtons=true }) => {
               Send Request
             </button>
             <button className="btn btn-primary btn-sm"
-            onClick={()=>handleRequest("ignore",_id)}>
+            onClick={()=>handleRequest("ignored",_id)}>
               Ignore
             </button>
           </div>

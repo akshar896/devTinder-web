@@ -112,7 +112,9 @@ const Login = () => {
             New User?{" "}
             <button  className="link link-primary font-semibold" 
             onClick={()=>{
-                setShowLogin(false)
+                setShowLogin(false);
+                setEmailId("");
+                setPassword("");
             }}>
               Sign Up
             </button>

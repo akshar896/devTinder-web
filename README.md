@@ -47,3 +47,21 @@ Remaining:
 -Send/ignore the user card from the feed
 -Signup new user
 -E2ETesting
+
+#Deployment
+-Signup on AWS
+-Launch Instance
+-chmod 400 <secret>.pem
+-ssh -i "devConnect-secret.pem" ubuntu@ec2-65-0-122-174.ap-south-1.compute.amazonaws.com
+-Install node version same as the one you are using in your local system(22.16.0 in my case)
+-Git clone (both frontend and backend)
+-Frontend
+    -npm install(installs the dependencies)
+    -npm run build
+    -sudo apt update(to update the system)
+    -sudo apt install nginx
+    -sudo systemctl start nginx(command to start nginx)
+    -sudo systemctl enable nginx
+    -Copy code from dist(build files) to nginx http server which is located in (/var/www/html)
+    -sudo scp -r dist/* /var/www/html
+    -Enable port 80 
