@@ -4,21 +4,23 @@ import { useDispatch,useSelector } from 'react-redux'
 import { addFeed } from '../utils/feedSlice'
 import UserCard from './UserCard'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 const Feed = () => {
   const feed=useSelector((currentState)=>currentState.feed);
   const dispatch=useDispatch();
+  const navigate = useNavigate();
   const getFeed= async ()=>{
-    if(feed){
-      return;
-    }
-    try{
-      const res=await axios.get(BASE_URL+"/feed",{withCredentials:true});
+    if (feed) return;
+    try {
+      const res = await axios.get(BASE_URL + "/feed", { withCredentials: true });
       dispatch(addFeed(res.data.data));
+    } catch (err) {
+      if (err.response?.status === 401) {
+        navigate("/login", { replace: true });
+      }
     }
-    catch(err){
-
-    }
-  }
+  };
+  
   useEffect(()=>{
     getFeed();
   },[]);
