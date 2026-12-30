@@ -9,9 +9,6 @@ const Connections = () => {
     const dispatch=useDispatch();
     const connections=useSelector((state)=>state.connections);
     const connectionHandler=async ()=>{
-        if(connections){
-            return;
-        }
         try{
             const getConnections=await axios.get(BASE_URL+"/users/connections",{withCredentials:true});
             dispatch(addConnections(getConnections.data.data));
@@ -28,7 +25,7 @@ const Connections = () => {
 
 if (connections.length === 0) return <h1 className="text-center p-8">No connections found!!!</h1>;
   return (
-    (connections && <div className="flex flex-col items-center gap-8 p-8">
+    (connections && <div className="flex flex-col items-center gap-8 p-8 pb-32">
         {
             connections.map((user)=>{
                 return (

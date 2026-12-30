@@ -42,7 +42,7 @@ if (!requests) return;
 if (requests?.length === 0)
   return <h1 className="min-h-screen bg-pink-200 flex justify-center my-10"> No Requests Found</h1>;
   return (
-    (requests && <div className="min-h-screen bg-pink-200 flex flex-col gap-3">
+    (requests && <div className="min-h-screen bg-pink-200 flex flex-col gap-3 pb-32">
       {
           requests.map((request)=>{
               return (

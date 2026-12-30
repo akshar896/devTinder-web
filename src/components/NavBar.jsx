@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { BASE_URL } from '../utils/constants';
 import { removeUser } from '../utils/userSlice';
 import axios from 'axios';
+import {clearFeed} from '../utils/feedSlice';
+import { clearConnections } from '../utils/connectionSlice';
 const defaultPhoto="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Default_pfp.jpg/250px-Default_pfp.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail";
 const NavBar = () => {
   const user=useSelector((currentState)=>currentState.user);
@@ -14,6 +16,8 @@ const NavBar = () => {
     try{
       const res=await axios.post(BASE_URL+"/logout",{},{withCredentials:true});
       dispatch(removeUser());
+      dispatch(clearFeed());
+      dispatch(clearConnections());
       navigate("/login");
     }
     catch(err){
