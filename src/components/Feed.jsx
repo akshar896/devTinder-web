@@ -27,12 +27,20 @@ const Feed = () => {
   if (!feed) return;
 
   if (feed.length <= 0)
-    return <h1 className="flex justify-center my-10">No new users founds!</h1>;
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 px-4 py-10 pb-32">
+        <h1 className="max-w-md mx-auto text-center text-xl font-semibold bg-white text-slate-800 rounded-3xl shadow-2xl p-8">
+          No new users founds!
+        </h1>
+      </div>
+    );
 
   return (
     feed && (
-      <div className="flex justify-center my-10">
-        <UserCard user={feed[0]} showButtons={true} />
+      <div className="min-h-screen flex justify-center items-start bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 px-4 py-10 pb-32">
+        <div className="bg-white text-slate-800 rounded-2xl shadow-2xl">
+          <UserCard user={feed[0]} showButtons={true} />
+        </div>
       </div>
     )
   );
