@@ -24,7 +24,7 @@ const EditProfile = ({user}) => {
         setErrorMessage("");
         try{
             const res=await axios.patch(BASE_URL+"/profile/edit",{
-                firstName,lastName,about,gender,photoURL,age,skills
+                firstName,lastName,about,gender,photoURL,age,skills,city
             },{withCredentials:true});
             dispatch(addUser(res?.data?.data));
             setShowToast(true);
@@ -75,7 +75,7 @@ const EditProfile = ({user}) => {
 
             {/* Independent Preview Card */}
             <div className="shrink-0 bg-white text-slate-800 rounded-2xl shadow-2xl">
-                <UserCard user={user} showButtons={false}/>
+                <UserCard user={{_id:user._id,firstName,lastName,photoURL,age,skills,gender,city,about}} showButtons={false}/>
             </div>
             {showToast && (
                 <div className="toast toast-top toast-center fixed z-[102]">
